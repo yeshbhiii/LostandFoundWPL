@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-box">
+    <h3>Report Lost Item</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input class="form-control mb-2" name="title" placeholder="Item Name" required>
+        <input class="form-control mb-2" name="location" placeholder="Location" required>
+        <textarea class="form-control mb-2" name="description" placeholder="Describe item"></textarea>
+        <button class="btn btn-primary w-100">Search</button>
+    </form>
+</div>
+
+<h4 class="mt-4">Matching Items</h4>
+
+{% for item in matches %}
+    <div class="card mb-2 p-2">
+        <b>{{ item.title }}</b>
+        <p>{{ item.description }}</p>
+        <a href="{% url 'claim_item' item.id %}" class="btn btn-success">Claim</a>
+    </div>
+{% empty %}
+    <p>No matches found</p>
+{% endfor %}
+
+{% endblock %}

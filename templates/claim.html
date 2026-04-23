@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claim Item</title>
+</head>
+<body>
+
+<h2>Claim: {{ item.title }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="description" placeholder="Describe your item (proof)" required></textarea>
+    <br><br>
+    <button type="submit">Submit Claim</button>
+</form>
+
+</body>
+</html>
